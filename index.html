@@ -103,7 +103,10 @@ const cur=document.getElementById('cur');let tx=0,ty=0,cx=0,cy=0,run=false;
 const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(loop);else run=false};
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
 document.querySelectorAll('a.lk').forEach(a=>{a.addEventListener('pointerenter',()=>cur.classList.add('on'));a.addEventListener('pointerleave',()=>cur.classList.remove('on'))});
-const API='https://script.google.com/macros/s/AKfycbzrhW9IYYYXyaueTrhN0ldTffdxQ1ma9mtS_ZjCgzrFjK6yXwDzjTUhzm30lBunoCBTKQ/exec';
+const API0='https://script.google.com/macros/s/AKfycbzrhW9IYYYXyaueTrhN0ldTffdxQ1ma9mtS_ZjCgzrFjK6yXwDzjTUhzm30lBunoCBTKQ/exec';
+let owner=false;try{const q=new URLSearchParams(location.search).get('owner');if(q==='1')localStorage.setItem('rmf-owner','1');if(q==='0')localStorage.removeItem('rmf-owner');if(q!==null)history.replaceState(null,'',location.pathname+location.hash);owner=localStorage.getItem('rmf-owner')==='1'}catch(e){}
+const API=owner?'':API0;
+if(owner){const n=document.getElementById('n');n.textContent=n.textContent+' · режим власника, броні сховані'}
 let tok='';try{tok=localStorage.getItem('rmf-token')||''}catch(e){}
 if(!tok){tok=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('rmf-token',tok)}catch(e){}}
 let state={},busy=false,ask=null,loaded=false;
